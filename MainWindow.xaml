@@ -1,0 +1,64 @@
+<Window x:Class="Ugiw.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Ugiw"
+        mc:Ignorable="d"
+        Title="Match-3" Height="640" Width="820" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <!-- Main Menu -->
+        <Grid x:Name="MainMenuPanel">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="Match-3"
+                           FontSize="32"
+                           FontWeight="SemiBold"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,18"/>
+                <Button x:Name="PlayButton" Width="220" Height="56" FontSize="18">Play</Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- Game Screen -->
+        <Grid x:Name="GamePanel" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <DockPanel Grid.Row="0" Margin="12">
+                <TextBlock Text="Очки:" FontSize="16" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                <TextBlock x:Name="ScoreText" FontSize="16" FontWeight="SemiBold" Margin="0,0,24,0" VerticalAlignment="Center"/>
+
+                <TextBlock Text="Время:" FontSize="16" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                <TextBlock x:Name="TimeText" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </DockPanel>
+
+            <Border Grid.Row="1"
+                    Margin="12"
+                    Background="#101214"
+                    BorderBrush="#30343A"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                <Canvas x:Name="BoardCanvas" Width="512" Height="512"/>
+            </Border>
+        </Grid>
+
+        <!-- Game Over Overlay -->
+        <Grid x:Name="GameOverPanel" Visibility="Collapsed" Background="#AA000000">
+            <Border Background="#1E1F24" BorderBrush="#3A3D45" BorderThickness="1" CornerRadius="10"
+                    Padding="22" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="Game Over" FontSize="26" FontWeight="SemiBold" Margin="0,0,0,12" HorizontalAlignment="Center"/>
+                    <Button x:Name="GameOverOkButton" Width="180" Height="44" FontSize="16">Ok</Button>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
